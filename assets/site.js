@@ -35,9 +35,6 @@ window.BANDS = Object.assign({ ca: '', x: '' }, window.BANDS || {});
       cx += off.x; cy += off.y;
       if (!still) { rot += .0016 + spin; spin *= .95; }
       x.clearRect(0, 0, w, h);
-      const g = x.createRadialGradient(cx, cy, 0, cx, cy, R * .9);
-      g.addColorStop(0, `rgba(124,245,180,${.34 * k})`); g.addColorStop(.35, `rgba(25,227,122,${.13 * k})`); g.addColorStop(1, 'rgba(25,227,122,0)');
-      x.fillStyle = g; x.fillRect(cx - R, cy - R, R * 2, R * 2);
       x.lineCap = 'round';
       for (const s of strands) {
         x.beginPath();
