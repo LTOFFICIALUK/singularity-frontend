@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy | Singularity</title>
+<meta name="description" content="Singularity privacy notice.">
+<meta name="theme-color" content="#050605">
+<meta property="og:title" content="Singularity | Every asset. One card">
+<meta property="og:description" content="Top up with any Solana token. Spend like cash.">
+<meta property="og:image" content="https://singularity.cards/og-singularity-v1.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://singularity.cards/og-singularity-v1.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<nav class="nav">
+  <a href="/" class="wm" aria-label="Singularity home"><img src="/assets/mark.svg" alt="">singularity<b>.</b></a>
+  <div class="links">
+    <a href="/#how" class="hide-m">How it works</a>
+    <a href="/fees" class="hide-m">Fees</a>
+    <a href="/docs" class="hide-m">Docs</a>
+    <a href="/whitepaper" class="hide-m">Whitepaper</a>
+    <a href="/app" class="pill">Get your card</a>
+  </div>
+</nav>
+
+<main>
+  <div class="doc">
+    <nav class="doc-nav" aria-label="Privacy sections">
+      <div class="grp">Privacy</div>
+      <a href="#p1">What we collect</a><a href="#p2">Why</a><a href="#p3">Who we share it with</a><a href="#p4">What we don't collect</a><a href="#p5">Storage on your device</a><a href="#p6">How long we keep it</a><a href="#p7">Security</a><a href="#p8">Your choices</a><a href="#p9">Changes</a>
+    </nav>
+    <article class="doc-body">
+      <div class="eyebrow"><i class="ti ti-lock" aria-hidden="true"></i>Legal</div>
+      <h1>Privacy<span class="dot">.</span></h1>
+      <p class="lede">Singularity keeps as little about you as it can. This page says exactly what that is.</p>
+      <div class="meta"><span><i class="ti ti-calendar" aria-hidden="true"></i>Last updated 15 December 2026</span></div>
+      <section id="p1"><h2>What we collect</h2>
+        <div class="kv">
+          <div><span>Wallet address</span><span>Public, used to sign you in</span></div>
+          <div><span>Mobile number</span><span>Needed to register your card</span></div>
+          <div><span>Email</span><span>Optional</span></div>
+          <div><span>Payments and card events</span><span>Amounts, times and status</span></div>
+          <div><span>Verification codes</span><span>Kept for 30 minutes to show you</span></div>
+        </div></section>
+      <section id="p2"><h2>Why we use it</h2><ul><li>To sign you in and keep your card linked to your wallet.</li><li>To issue, load and manage your card.</li><li>To show you your balance, transactions and codes.</li><li>To prevent fraud and misuse.</li></ul>
+        <p>The live feed on the home page shows top-up amounts and times only. It never shows wallets, names or card details.</p></section>
+      <section id="p3"><h2>Who we share it with</h2><p>Your mobile number, optional email and card activity are shared with the card-issuing partner, because it issues and runs the card. Payments happen on the public Solana blockchain, where transfers are visible to anyone. Singularity doesn't sell your data or share it for advertising.</p></section>
+      <section id="p4"><h2>What we don't collect</h2><p>No ID documents, no selfies, no passwords and no recovery phrases. Your full card number and CVV are fetched live only when you ask to see them, and are never stored or logged by Singularity</p></section>
+      <section id="p5"><h2>Storage on your device</h2><p>The app keeps your sign-in session in your browser's local storage so you stay signed in. There are no advertising or tracking cookies. Signing out clears it.</p></section>
+      <section id="p6"><h2>How long we keep it</h2><p>Account and payment records are kept while you use Singularity and as long as needed for fraud prevention and record-keeping afterwards. Verification codes are cleared after 30 minutes.</p></section>
+      <section id="p7"><h2>Security</h2><p>Card-network credentials stay on our servers and never reach your browser. Card events are accepted only when their signature checks out. Every request for a card's data checks that your signed-in wallet owns that card.</p></section>
+      <section id="p8"><h2>Your choices</h2><p>To see, correct or delete what we hold about you, message <a class="xcontact" target="_blank" rel="noopener" style="color:var(--ink);border-bottom:1px solid var(--line2)">our X account</a> on X from any account and we'll tell you how to confirm the request from your wallet. Some records may need to be kept where the card-issuing partner or the law requires it.</p></section>
+      <section id="p9"><h2>Changes</h2><p>If this notice changes, the date at the top changes with it.</p></section>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <a id="xlink" target="_blank" rel="noopener"><i class="ti ti-brand-x" aria-hidden="true"></i><span>X</span></a>
+  <span class="ca" id="ca"></span>
+  <a href="/fees" class="hide-m">Fees</a>
+  <a href="/docs" class="hide-m">Docs</a>
+  <a href="/whitepaper" class="hide-m">Whitepaper</a>
+  <a href="/terms" class="hide-m">Terms</a>
+  <a href="/privacy" class="hide-m">Privacy</a>
+</footer>
+
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

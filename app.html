@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your card | Singularity</title>
+<meta name="description" content="Get your Singularity card, top it up from your Solana wallet and add it to Apple Pay or Google Pay.">
+<meta name="theme-color" content="#050605">
+<meta property="og:title" content="Singularity | Every asset. One card">
+<meta property="og:description" content="Top up from your Solana wallet. Spend like cash.">
+<meta property="og:image" content="https://singularity.cards/og-singularity-v1.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://singularity.cards/og-singularity-v1.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<nav class="nav">
+  <a href="/" class="wm" aria-label="Singularity home"><img src="/assets/mark.svg" alt="">singularity<b>.</b></a>
+  <div class="links">
+    <a href="/docs" class="hide-m">Docs</a>
+    <a href="/fees" class="hide-m">Fees</a>
+    <button class="pill phantom" id="connect"><i class="ti ti-ghost-2" aria-hidden="true"></i><span>Connect Phantom</span></button>
+    <button class="pill sm" id="signout" hidden aria-label="Sign out"><i class="ti ti-logout" aria-hidden="true"></i></button>
+  </div>
+</nav>
+
+<main>
+  <section class="app">
+    <div class="credit" id="credit" hidden></div>
+
+    <div id="v-signin" hidden>
+      <div class="scene" style="margin:10px 0 44px"><div class="card tilt"><span class="wm">singularity<b>.</b></span><img class="mk" src="/assets/mark.svg" alt=""><div class="chip"></div><span class="tag">debit</span><div class="sheen"></div></div></div>
+      <div class="eyebrow"><i class="ti ti-credit-card" aria-hidden="true"></i>Your card</div>
+      <h1>Sign in to get your card<span class="dot">.</span></h1>
+      <p class="sub">Connect Phantom and sign a message. No password, and signing is free.</p>
+      <div class="cta"><button class="btn" id="signin-btn"><i class="ti ti-ghost-2" aria-hidden="true"></i> Sign in with Phantom</button></div>
+    </div>
+
+    <div id="v-new" hidden>
+      <div class="eyebrow"><i class="ti ti-sparkles" aria-hidden="true"></i>New card</div>
+      <h1>Get your card<span class="dot">.</span></h1>
+      <p class="sub">A virtual card for online, Apple Pay and Google Pay. No ID needed, just your mobile number.</p>
+      <form class="panel formp" id="new-form" novalidate>
+        <label class="lab" for="n-phone">Mobile number</label>
+        <input class="amt sm" id="n-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+44 7911 123456" required>
+        <label class="lab" for="n-email">Email <span class="opt">optional</span></label>
+        <input class="amt sm" id="n-email" type="email" autocomplete="email" placeholder="you@example.com">
+        <label class="lab" for="n-amt">Starting balance</label>
+        <div class="amtwrap"><span>$</span><input class="amt" id="n-amt" type="number" inputmode="decimal" min="10" step="1" value="25" required></div>
+        <div class="chips"><button type="button" class="chipb" data-v="10">$10</button><button type="button" class="chipb" data-v="25">$25</button><button type="button" class="chipb" data-v="50">$50</button><button type="button" class="chipb" data-v="100">$100</button></div>
+        <div class="note left" id="n-price">Minimum $10. Your exact total shows before you pay.</div>
+        <button class="btn full" id="n-go" type="submit">Continue to payment <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+        <div class="msg err" id="n-err" role="alert"></div>
+      </form>
+    </div>
+
+    <div id="v-pay" hidden>
+      <div class="eyebrow"><i class="ti ti-wallet" aria-hidden="true"></i>Checkout</div>
+      <h1 id="p-title">Pay<span class="dot">.</span></h1>
+      <div class="app-grid">
+        <div class="panel">
+          <h3><i class="ti ti-receipt" aria-hidden="true"></i>Summary</h3>
+          <div class="row"><span>Goes on your card</span><b id="p-on"></b></div>
+          <div class="row"><span id="p-price">Total</span><b id="p-total" class="gold"></b></div>
+          <div class="paystat" id="p-status" role="status"></div>
+          <div id="p-paybox">
+            <label class="lab">Pay with</label>
+            <div class="dd" id="p-tokdd">
+              <button class="dd-btn" type="button" id="p-token" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">
+                <img src="https://cdn.jsdelivr.net/gh/solana-labs/token-list@main/assets/mainnet/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/logo.png" alt=""><span>USDC</span><i class="ti ti-chevron-down chev" aria-hidden="true"></i>
+              </button>
+              <div class="dd-list" role="listbox">
+                <button type="button" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" data-sym="USDC"><img src="https://cdn.jsdelivr.net/gh/solana-labs/token-list@main/assets/mainnet/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/logo.png" alt="">USDC<span>Direct</span></button>
+                <button type="button" data-mint="So11111111111111111111111111111111111111112" data-sym="SOL"><img src="https://cdn.jsdelivr.net/gh/solana-labs/token-list@main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png" alt="">SOL<span>Swapped to USDC</span></button>
+                <div class="mintrow"><input id="p-mint" placeholder="Any token address" autocomplete="off"><button type="button" class="pill sm" id="p-mint-go">Use</button></div>
+              </div>
+            </div>
+            <div class="note left" id="p-swapnote"></div>
+            <button class="btn full" id="p-phantom"><i class="ti ti-ghost-2" aria-hidden="true"></i> <span>Pay with Phantom</span></button>
+            <div class="note" id="p-sig"></div>
+          </div>
+          <button class="btn ghost full" id="p-back" type="button">Back</button>
+        </div>
+        <div class="panel" id="p-progress" hidden>
+          <h3><i class="ti ti-progress-check" aria-hidden="true"></i>Your card is on its way</h3>
+          <ol class="steps" id="p-steps"></ol>
+          <div class="safe" id="p-safe"></div>
+          <div class="eta"><i class="ti ti-clock" aria-hidden="true"></i><span id="p-eta"></span></div>
+        </div>
+        <div class="panel center" id="p-qrpanel">
+          <h3 style="justify-content:center"><i class="ti ti-qrcode" aria-hidden="true"></i>Or pay from your phone</h3>
+          <div class="qrwrap" id="p-qr"></div>
+          <div class="note">Scan with Phantom or any Solana wallet. USDC on Solana only.</div>
+          <div class="addr" id="p-addr"></div>
+          <div class="note" id="p-exp"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="v-card" hidden>
+      <div class="eyebrow"><i class="ti ti-credit-card" aria-hidden="true"></i>Your card</div>
+      <div class="scene" style="margin:6px 0 34px"><div class="card tilt" id="card-face"></div></div>
+      <div class="switching" id="switching" hidden><i class="ti ti-loader-2 spin" aria-hidden="true"></i>Switching on… your card works a few minutes after its first top-up. This page updates by itself.</div>
+      <div class="balbig"><span id="bal"></span><small id="bal-asof"></small></div>
+
+      <div class="actions">
+        <button class="act" id="reveal"><i class="ti ti-eye" aria-hidden="true"></i>Show card details</button>
+        <button class="act" id="wallet-btn"><i class="ti ti-device-mobile" aria-hidden="true"></i>Add to Apple Pay / Google Pay</button>
+        <button class="act tog" id="freeze" aria-pressed="false"><i class="ti ti-snowflake" aria-hidden="true"></i>Freeze card<span class="toggle"></span></button>
+      </div>
+      <div class="panel det" id="det" hidden></div>
+      <div class="panel det" id="wallet-box" hidden></div>
+
+      <div class="app-grid">
+        <div class="panel">
+          <h3><i class="ti ti-arrow-down-circle" aria-hidden="true"></i>Top up</h3>
+          <form id="topup-form" novalidate>
+            <label class="lab" for="t-amt">Amount</label>
+            <div class="amtwrap"><span>$</span><input class="amt" id="t-amt" type="number" inputmode="decimal" step="1" min="9"></div>
+            <div class="note left" id="t-min"></div>
+            <button class="btn full" id="t-go" type="submit">Continue to payment <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+            <div class="msg err" id="t-err" role="alert"></div>
+          </form>
+          <div class="row" style="margin-top:18px"><span>Card</span><b id="c-last4"></b></div>
+          <div class="row"><span>Expiry</span><b id="c-exp"></b></div>
+          <div class="row"><span>Status</span><b id="c-status"></b></div>
+        </div>
+        <div class="panel">
+          <h3><i class="ti ti-shield-lock" aria-hidden="true"></i>Verification codes<button class="pill sm push" id="codes-refresh" aria-label="Refresh codes"><i class="ti ti-refresh" aria-hidden="true"></i></button></h3>
+          <p class="muted">Online shops sometimes ask for a one-time code. It lands here.</p>
+          <div id="codes"></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:20px;text-align:left">
+        <h3><i class="ti ti-list-details" aria-hidden="true"></i>Transactions<button class="pill sm push" id="tx-refresh" aria-label="Refresh transactions"><i class="ti ti-refresh" aria-hidden="true"></i></button></h3>
+        <div id="tx"></div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="foot">
+  <a id="xlink" target="_blank" rel="noopener"><i class="ti ti-brand-x" aria-hidden="true"></i><span>X</span></a>
+  <span class="ca" id="ca"></span>
+  <a href="/docs" class="hide-m">Docs</a>
+  <a href="/whitepaper" class="hide-m">Whitepaper</a>
+  <a href="/terms" class="hide-m">Terms</a>
+  <a href="/privacy" class="hide-m">Privacy</a>
+</footer>
+
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/@solana/web3.js@1.98.0/lib/index.iife.min.js"></script>
+<script src="/assets/app.js"></script>
+<script>
+document.querySelectorAll('.chipb').forEach(b => b.addEventListener('click', () => { document.getElementById('n-amt').value = b.dataset.v; }));
+</script>
+</body>
+</html>

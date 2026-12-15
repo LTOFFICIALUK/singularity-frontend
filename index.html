@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Singularity | Every asset. One card</title>
+<meta name="description" content="Cash out anything on Solana. Memecoins, tokenized stocks, gold, staked SOL. One card, no ID.">
+<meta name="theme-color" content="#050605">
+<meta property="og:title" content="Singularity | Every asset. One card">
+<meta property="og:description" content="Cash out anything on Solana. Memecoins, tokenized stocks, gold, staked SOL. One card, no ID.">
+<meta property="og:image" content="https://singularity.cards/og-singularity-v1.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://singularity.cards/og-singularity-v1.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<nav class="nav">
+  <a href="/" class="wm" aria-label="Singularity home"><img src="/assets/mark.svg" alt="">singularity<b>.</b></a>
+  <div class="links">
+    <a href="#how" class="hide-m">How it works</a>
+    <a href="/fees" class="hide-m">Fees</a>
+    <a href="/docs" class="hide-m">Docs</a>
+    <a href="/whitepaper" class="hide-m">Whitepaper</a>
+    <a href="/app" class="pill">Get your card</a>
+  </div>
+</nav>
+
+<main>
+  <section class="hero">
+    <h1>Every asset. <span class="g">One card.</span></h1>
+        <div class="scene">
+      <div class="card tilt">
+        <span class="wm">singularity<b>.</b></span><img class="mk" src="/assets/mark.svg" alt="">
+        <div class="chip"></div>
+        <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M16 2.8a13 13 0 0 1 0 18.4"/></svg>
+        <span class="tag">debit</span>
+        <div class="sheen"></div>
+      </div>
+    </div>
+    <p class="sub">Cash out anything on Solana. Top up from Phantom and spend it online or with your phone.</p>
+    <div class="cta">
+      <a href="/app" class="btn">Get your card <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+      <a href="#tokens" class="btn ghost">See what you can cash out</a>
+    </div>
+    <p class="note">No ID. Phone number only. Card in about a minute.</p>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="eyebrow reveal"><i class="ti ti-route" aria-hidden="true"></i>How it works</div>
+      <h2 class="reveal">Three steps. No bank<span class="dot">.</span></h2>
+      <div class="grid3">
+        <div class="tile reveal">
+          <div class="ic"><i class="ti ti-ghost-2" aria-hidden="true"></i></div>
+          <div class="n">01</div>
+          <h3>Connect Phantom</h3>
+          <p>Sign in with your wallet. Your card is tied to it.</p>
+        </div>
+        <div class="tile reveal">
+          <div class="ic"><i class="ti ti-coins" aria-hidden="true"></i></div>
+          <div class="n">02</div>
+          <h3>Top up with any token</h3>
+          <p>Pay in USDC, SOL or any token with a route. It's swapped to USDC on the way in.</p>
+        </div>
+        <div class="tile reveal">
+          <div class="ic"><i class="ti ti-credit-card-pay" aria-hidden="true"></i></div>
+          <div class="n">03</div>
+          <h3>Spend anywhere</h3>
+          <p>Use your virtual card online or add it to your phone wallet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tokens">
+    <div class="wrap">
+      <div class="eyebrow reveal"><i class="ti ti-arrows-exchange" aria-hidden="true"></i>Cash out anything</div>
+      <h2 class="reveal">Pull it all in<span class="dot">.</span></h2>
+      <p class="sub reveal">If Jupiter can route it to USDC, it can top up your card. Trending on Solana right now:</p>
+      <div class="tokens reveal" id="tokens-row">
+        <div class="tok"><img src="https://cdn.jsdelivr.net/gh/solana-labs/token-list@main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png" alt="">SOL</div>
+        <div class="tok"><img src="https://cdn.jsdelivr.net/gh/solana-labs/token-list@main/assets/mainnet/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/logo.png" alt="">USDC</div>
+      </div>
+      <div class="chips reveal"><span>Memecoins</span><span>Tokenized stocks</span><span>ETFs</span><span>Gold</span><span>Staked SOL</span><span>Stablecoins</span></div>
+      <div class="swap reveal"><span>Any Solana asset</span><i class="ti ti-arrow-right" aria-hidden="true"></i><span>USDC</span><i class="ti ti-arrow-right" aria-hidden="true"></i><span>Your card</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="spend">
+    <div class="wrap">
+      <div class="eyebrow reveal"><i class="ti ti-world" aria-hidden="true"></i>Spend everywhere</div>
+      <h2 class="reveal">In your wallet. At checkout<span class="dot">.</span></h2>
+      <div class="phones">
+        <div class="reveal">
+          <div class="phone"><div class="scr">
+            <div class="notch"></div>
+            <div class="ttl">Wallet</div>
+            <div class="mini"><span class="wm">singularity<b>.</b></span><div class="chip"></div></div>
+            <div class="ready"><i class="ti ti-nfc" aria-hidden="true"></i><div>Hold near reader</div></div>
+          </div></div>
+          <div class="phone-label">Apple Pay</div>
+        </div>
+        <div class="reveal">
+          <div class="web">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="body">
+              <div style="font-weight:600;font-size:18px;letter-spacing:-.02em">Checkout</div>
+              <div class="field"><span>Order total</span><b style="color:var(--ink);font-weight:600">$84.00</b></div>
+              <div class="field on"><span class="wm">singularity<b>.</b></span><span style="font-family:var(--mono);font-size:12px">debit card</span></div>
+              <div class="field"><span>Expiry</span><span>MM / YY</span></div>
+              <div class="field"><span>CVC</span><span>&middot;&middot;&middot;</span></div>
+              <div class="paybtn">Pay</div>
+            </div>
+          </div>
+          <div class="phone-label">Online checkout</div>
+        </div>
+        <div class="reveal">
+          <div class="phone"><div class="scr gp">
+            <div class="notch"></div>
+            <div class="ttl">Google Wallet</div>
+            <div class="mini"><span class="wm">singularity<b>.</b></span><div class="chip"></div></div>
+            <div class="ready"><i class="ti ti-device-mobile-check" aria-hidden="true"></i><div>Ready to pay</div></div>
+          </div></div>
+          <div class="phone-label">Google Pay</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="fees">
+    <div class="wrap">
+      <div class="eyebrow reveal"><i class="ti ti-receipt" aria-hidden="true"></i>Fees</div>
+      <h2 class="reveal">Simple fees, shown upfront<span class="dot">.</span></h2>
+      <div class="stats reveal">
+        <div><div class="v" id="f-card">&nbsp;</div><div class="k">New card, one time</div></div>
+        <div><div class="v" id="f-load">&nbsp;</div><div class="k">Per top-up</div></div>
+        <div><div class="v" id="f-min">&nbsp;</div><div class="k">Minimum top-up</div></div>
+      </div>
+      <div class="note reveal">Your exact total shows before you pay. <a href="/fees">Full fee list</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="feed">
+    <div class="wrap">
+      <div class="eyebrow reveal"><i class="ti ti-activity" aria-hidden="true"></i>Live</div>
+      <h2 class="reveal">Everything turning into spend<span class="dot">.</span></h2>
+      <div class="feed reveal">
+        <div class="head"><span class="livetag">Top-ups</span><span>Solana mainnet</span></div>
+        <div id="feed-rows"></div>
+        <div class="empty" id="feed-empty">
+          <i class="ti ti-sparkles" aria-hidden="true"></i>
+          <h4>First top-ups land here</h4>
+          <p>Every top-up shows live, with the amount.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="eyebrow reveal"><i class="ti ti-help-circle" aria-hidden="true"></i>FAQ</div>
+      <h2 class="reveal">Good questions<span class="dot">.</span></h2>
+      <div class="faq reveal">
+        <div class="q"><button aria-expanded="false">What is Singularity?<i class="ti ti-plus" aria-hidden="true"></i></button><div class="a"><div>One card for everything you hold on Solana. Top up with memecoins, tokenized stocks, gold or staked SOL, and spend the balance online or with your phone.</div></div></div>
+        <div class="q"><button aria-expanded="false">Which tokens can I top up with?<i class="ti ti-plus" aria-hidden="true"></i></button><div class="a"><div>USDC directly, or SOL and any Solana token Jupiter can swap to USDC, tokenized stocks and gold included. Permissioned fund tokens that limit who can hold them can't be swapped. Phantom shows you the swap before you sign.</div></div></div>
+        <div class="q"><button aria-expanded="false">Where does the card work?<i class="ti ti-plus" aria-hidden="true"></i></button><div class="a"><div>Online checkouts, Apple Pay and Google Pay. Add it to your phone wallet from the app in one tap.</div></div></div>
+        <div class="q"><button aria-expanded="false">What are the fees?<i class="ti ti-plus" aria-hidden="true"></i></button><div class="a"><div>A one-time card fee and a small percentage on each top-up, listed on the fees page. Your exact total shows before you pay.</div></div></div>
+        <div class="q"><button aria-expanded="false">Are there limits?<i class="ti ti-plus" aria-hidden="true"></i></button><div class="a"><div>No top-up limit. Spending up to $10,000 per payment and $300,000 a month, Apple Pay and Google Pay included.</div></div></div>
+        <div class="q"><button aria-expanded="false">Do you hold my crypto?<i class="ti ti-plus" aria-hidden="true"></i></button><div class="a"><div>No. Your tokens stay in your Phantom wallet until you top up. Only the amount you pay is loaded to the card.</div></div></div><div class="q"><button aria-expanded="false">Do I need ID?<i class="ti ti-plus" aria-hidden="true"></i></button><div class="a"><div>No. Just your mobile number. The card is ready in about a minute and switches on a few minutes after its first top-up.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec final">
+    <div class="scene" style="margin-bottom:0">
+      <div class="card tilt reveal">
+        <span class="wm">singularity<b>.</b></span><img class="mk" src="/assets/mark.svg" alt="">
+        <div class="chip"></div>
+        <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M16 2.8a13 13 0 0 1 0 18.4"/></svg>
+        <span class="tag">debit</span>
+        <div class="sheen"></div>
+      </div>
+    </div>
+    <h2 class="reveal">Get your card<span class="dot">.</span></h2>
+    <p class="sub reveal">Connect Phantom and you're in.</p>
+    <div class="cta reveal"><a href="/app" class="btn">Get your card <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a id="xlink" target="_blank" rel="noopener"><i class="ti ti-brand-x" aria-hidden="true"></i><span>X</span></a>
+  <span class="ca" id="ca"></span>
+  <a href="/fees" class="hide-m">Fees</a>
+  <a href="/docs" class="hide-m">Docs</a>
+  <a href="/whitepaper" class="hide-m">Whitepaper</a>
+  <a href="/terms" class="hide-m">Terms</a>
+  <a href="/privacy" class="hide-m">Privacy</a>
+</footer>
+
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js"></script>
+<script>
+(async () => {
+  try {
+    const top = await fetch('https://api.dexscreener.com/token-boosts/top/v1').then(r => r.json());
+    const skip = new Set(['So11111111111111111111111111111111111111112', 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v']);
+    const addrs = [...new Set(top.filter(t => t.chainId === 'solana' && !skip.has(t.tokenAddress)).map(t => t.tokenAddress))].slice(0, 10);
+    if (!addrs.length) return;
+    const pairs = await fetch('https://api.dexscreener.com/tokens/v1/solana/' + addrs.join(',')).then(r => r.json());
+    const seen = new Map();
+    for (const p of pairs) {
+      const a = p.baseToken && p.baseToken.address, img = p.info && p.info.imageUrl;
+      if (a && img && addrs.includes(a) && !seen.has(a)) seen.set(a, { sym: p.baseToken.symbol, img });
+    }
+    const row = document.getElementById('tokens-row');
+    [...seen.values()].slice(0, 8).forEach(t => {
+      const d = document.createElement('div'); d.className = 'tok';
+      const i = document.createElement('img'); i.src = t.img; i.alt = ''; i.loading = 'lazy';
+      i.onerror = () => d.remove();
+      d.append(i, document.createTextNode(t.sym));
+      row.append(d);
+    });
+  } catch (e) {}
+})();
+</script>
+<script>
+(async () => {
+  const API = (window.BANDS && window.BANDS.api) || '';
+  if (!API) return;
+  const usd = n => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  try {
+    const p = await fetch(API + '/api/pricing').then(r => r.json());
+    document.getElementById('f-card').textContent = usd(p.card_issue_usd);
+    document.getElementById('f-load').textContent = '+' + p.topup_fee_percent + '%';
+    document.getElementById('f-min').textContent = usd(p.topup_min_usd);
+  } catch (e) {}
+  const ago = t => { const s = Math.max(1, Math.round((Date.now() - Date.parse(t)) / 1000)); return s < 60 ? s + 's ago' : s < 3600 ? Math.round(s / 60) + 'm ago' : s < 86400 ? Math.round(s / 3600) + 'h ago' : Math.round(s / 86400) + 'd ago'; };
+  const load = async () => {
+    try {
+      const r = await fetch(API + '/api/feed').then(r => r.json());
+      const rows = r.data || [];
+      if (!rows.length) return;
+      document.getElementById('feed-empty').hidden = true;
+      const box = document.getElementById('feed-rows'); box.textContent = '';
+      rows.forEach(x => {
+        const d = document.createElement('div'); d.className = 'txr'; d.style.padding = '14px 22px';
+        d.innerHTML = '<span class="txi"><i class="ti ' + (x.purpose === 'card' ? 'ti-credit-card' : 'ti-arrow-down-left') + '" aria-hidden="true"></i></span><span class="txd"><b></b><small></small></span><span class="txa in"></span>';
+        d.querySelector('b').textContent = x.purpose === 'card' ? 'New card' : 'Top-up';
+        d.querySelector('small').textContent = ago(x.at);
+        d.querySelector('.txa').textContent = '+' + usd(x.amount_usd);
+        box.append(d);
+      });
+    } catch (e) {}
+  };
+  load(); setInterval(load, 30000);
+})();
+</script>
+</body>
+</html>

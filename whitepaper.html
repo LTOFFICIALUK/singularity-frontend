@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whitepaper | Singularity</title>
+<meta name="description" content="How Singularity works: wallet sign-in, on-chain payments, card issuing, security, fees and risks.">
+<meta name="theme-color" content="#050605">
+<meta property="og:title" content="Singularity | Every asset. One card">
+<meta property="og:description" content="Top up with any Solana token. Spend like cash.">
+<meta property="og:image" content="https://singularity.cards/og-singularity-v1.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://singularity.cards/og-singularity-v1.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<nav class="nav">
+  <a href="/" class="wm" aria-label="Singularity home"><img src="/assets/mark.svg" alt="">singularity<b>.</b></a>
+  <div class="links">
+    <a href="/#how" class="hide-m">How it works</a>
+    <a href="/fees" class="hide-m">Fees</a>
+    <a href="/docs" class="hide-m">Docs</a>
+    <a href="/whitepaper" class="hide-m">Whitepaper</a>
+    <a href="/app" class="pill">Get your card</a>
+  </div>
+</nav>
+
+<main>
+  <div class="doc">
+    <nav class="doc-nav" aria-label="Whitepaper sections">
+      <div class="grp">Whitepaper</div>
+      <a href="#abstract">Abstract</a>
+      <a href="#problem">The problem</a>
+      <a href="#product">The product</a>
+      <a href="#flow">How a top-up works</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#security">Security model</a>
+      <a href="#custody">Custody and funds</a>
+      <a href="#fees">Fees and limits</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#risks">Risks</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <article class="doc-body">
+      <div class="eyebrow"><i class="ti ti-file-text" aria-hidden="true"></i>Whitepaper</div>
+      <h1>Singularity: every asset, one card<span class="dot">.</span></h1>
+      <p class="lede">A virtual debit card funded straight from a Solana wallet, built for people who hold crypto and want to spend it like cash without a bank in between.</p>
+      <div class="meta"><span><i class="ti ti-calendar" aria-hidden="true"></i>Version 1.0, December 2026</span><span><i class="ti ti-network" aria-hidden="true"></i>Solana mainnet</span><span><i class="ti ti-credit-card" aria-hidden="true"></i>Virtual card, Apple Pay and Google Pay</span></div>
+
+      <section id="abstract">
+        <h2>Abstract</h2>
+        <p>Singularity turns a Solana wallet balance into spending power. A user signs in with Phantom, pays in USDC (or any token that can be swapped to USDC), and receives a virtual debit card that works online and in Apple Pay and Google Pay. There is no password, no seed phrase handling and no account balance held by Singularity between top-ups: money moves from the user's wallet to their card in one step.</p>
+        <p>This paper sets out what Singularity does, how each payment flows, how the system is secured, and the limits and risks a user should understand before using it.</p>
+      </section>
+
+      <section id="problem">
+        <h2>The problem</h2>
+        <p>Crypto holders face the same wall every time they want to spend: sell on an exchange, wait for a bank transfer, then pay with a bank card. That path is slow, it leaks personal data to several companies, and it often fails for people whose banks block crypto-related transfers.</p>
+        <p>Existing crypto cards fix part of this, but most require a long identity process, hold customer funds in an exchange account, or only accept a short list of coins. Holders of newer Solana tokens are usually left out completely.</p>
+      </section>
+
+      <section id="product">
+        <h2>The product</h2>
+        <ul>
+          <li><b>Sign in with your wallet.</b> Users prove they own a Solana address by signing a one-time message in Phantom. No password and no email are required to sign in.</li>
+          <li><b>A virtual card in about a minute.</b> A new card is issued after the first payment and switches on a few minutes after its first top-up.</li>
+          <li><b>Pay from any token with a route.</b> USDC is sent directly. SOL and other Solana tokens are swapped to the exact USDC amount through Jupiter, inside the user's own wallet, before the payment is sent.</li>
+          <li><b>Spend anywhere cards work online</b>, and in shops through Apple Pay and Google Pay.</li>
+          <li><b>Control from one page:</b> balance, last four digits, transactions, one-time verification codes, freeze and unfreeze, and card details shown only to the cardholder.</li>
+        </ul>
+      </section>
+
+      <section id="flow">
+        <h2>How a top-up works</h2>
+        <div class="flow">
+          <div><i class="ti ti-ghost-2" aria-hidden="true"></i><b>Sign in</b><small>Phantom signs a one-time message. No transaction, no fee.</small></div>
+          <div><i class="ti ti-receipt" aria-hidden="true"></i><b>Quote</b><small>The user picks an amount and sees the exact total before paying.</small></div>
+          <div><i class="ti ti-arrows-exchange" aria-hidden="true"></i><b>Pay</b><small>USDC goes to a one-time payment address. Other tokens are swapped first.</small></div>
+          <div><i class="ti ti-credit-card" aria-hidden="true"></i><b>Load</b><small>Once the payment confirms on chain, the card is issued or loaded.</small></div>
+        </div>
+        <p>Every payment gets its own one-time address and an exact amount, valid for 24 hours. The address is watched on chain and the card is loaded automatically once the full amount arrives, usually within a minute. A load can occasionally take longer while the card network confirms it; the app shows each stage as it happens.</p>
+        <p>The payment is a plain Solana transfer that Phantom can read, simulate and show in full before the user signs. Singularity never asks users to sign anything they cannot inspect.</p>
+      </section>
+
+      <section id="architecture">
+        <h2>Architecture</h2>
+        <h3>Client</h3>
+        <p>The website is a static front end served from a global edge network. It talks only to the Singularity API and to the user's wallet. It holds no secrets.</p>
+        <h3>API</h3>
+        <p>The Singularity API is the only system that can talk to the card network. It runs on isolated cloud infrastructure with a managed Postgres database. Every request that touches a card checks that the signed-in wallet owns that card. Every request that moves money carries a unique idempotency key, so a retry can never charge twice.</p>
+        <h3>Card issuing</h3>
+        <p>Cards are issued and processed by a card-issuing partner on a global card network. Singularity manages the program: who gets a card, how it is funded and what the cardholder sees. Card numbers are generated and stored by the issuing side, not by Singularity</p>
+        <h3>Events</h3>
+        <p>Card events (issued, transactions, verification codes, completed payments) arrive at the API as signed webhooks. Each event's signature is checked with HMAC-SHA256 before it is trusted, and each event is processed once even if it is delivered again.</p>
+      </section>
+
+      <section id="security">
+        <h2>Security model</h2>
+        <ul>
+          <li><b>Keys stay on the server.</b> The credentials that control card issuing never reach a browser or a phone.</li>
+          <li><b>Wallet sign-in.</b> Sessions start from an ed25519 signature over a one-time nonce that expires in ten minutes and can be used once.</li>
+          <li><b>Owner-only card data.</b> The full card number and CVV are fetched live, only for the signed-in owner, never cached and never written to logs. They hide again after 60 seconds.</li>
+          <li><b>Signed webhooks.</b> Unsigned or wrongly signed events are rejected.</li>
+          <li><b>Wallet links are single use.</b> Apple Pay and Google Pay links are created fresh for each request, shown once and never stored.</li>
+          <li><b>Freeze in one tap.</b> A frozen card blocks new payments until the owner unfreezes it.</li>
+        </ul>
+      </section>
+
+      <section id="custody">
+        <h2>Custody and funds</h2>
+        <p>Singularity is not a wallet and does not hold user crypto. Tokens stay in the user's own Phantom wallet until the moment they choose to pay. Only the amount in the quote leaves their wallet.</p>
+        <p>The card balance is a prepaid card balance held on the issuing side. If a new card fails to switch on within ten minutes of its first top-up, it is cancelled automatically and the card price and top-up are refunded in full.</p>
+      </section>
+
+      <section id="fees">
+        <h2>Fees and limits</h2>
+        <div class="kv">
+          <div><span>New card</span><span id="wp-card">One-time fee, shown on the fees page</span></div>
+          <div><span>Top-up</span><span id="wp-load">The amount plus a percentage</span></div>
+          <div><span>Minimum top-up</span><span>$9 ($10 for a new card's first)</span></div>
+          <div><span>Monthly or inactivity fee</span><span>None</span></div>
+          <div><span>Top-up limit</span><span>None</span></div>
+          <div><span>Spending limit</span><span>$10,000 per payment, $300,000 a month</span></div>
+        </div>
+        <p>A small Singularity service fee is included in each quote. The exact total is always shown before the user pays. Paying in a token other than USDC adds the swap cost set by the market at that moment, which Phantom shows before signing.</p>
+      </section>
+
+      <section id="privacy">
+        <h2>Privacy</h2>
+        <p>Singularity stores the minimum it needs: the wallet address used to sign in, the mobile number required to register the card, an optional email, and a record of payments and card events. No identity documents are collected. Card numbers and cardholder checks are handled on the issuing side. Singularity does not sell data.</p>
+      </section>
+
+      <section id="risks">
+        <h2>Risks</h2>
+        <ul>
+          <li><b>Not a bank account.</b> The card is a prepaid card. Balances are not deposit-insured.</li>
+          <li><b>Token prices move.</b> A swap from a volatile token is priced at the moment it runs.</li>
+          <li><b>Merchant acceptance.</b> Some merchants and subscription services refuse prepaid or virtual cards.</li>
+          <li><b>Network and partner availability.</b> Card issuing can pause briefly when the card network is busy. Payments sent during a pause are processed once it resumes.</li>
+          <li><b>Wrong network or token.</b> Payment addresses accept USDC on Solana only. The app builds the payment for the user to avoid this; manual sends must match exactly.</li>
+        </ul>
+      </section>
+
+      <section id="roadmap">
+        <h2>Roadmap</h2>
+        <ol>
+          <li>Pay with any token held in the wallet, picked from a list instead of pasting an address.</li>
+          <li>Purchase and code alerts on X and by email.</li>
+          <li>Several cards per wallet, each with its own label and limits.</li>
+          <li>Spending analytics on the card page.</li>
+        </ol>
+        <div class="doc-cta">
+          <h2 style="margin-top:0">Get your card<span class="dot">.</span></h2>
+          <p style="margin:8px auto 22px">Connect Phantom and you're in.</p>
+          <a href="/app" class="btn">Get your card <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <a id="xlink" target="_blank" rel="noopener"><i class="ti ti-brand-x" aria-hidden="true"></i><span>X</span></a>
+  <span class="ca" id="ca"></span>
+  <a href="/fees" class="hide-m">Fees</a>
+  <a href="/docs" class="hide-m">Docs</a>
+  <a href="/whitepaper" class="hide-m">Whitepaper</a>
+  <a href="/terms" class="hide-m">Terms</a>
+  <a href="/privacy" class="hide-m">Privacy</a>
+</footer>
+
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js"></script>
+<script>
+(async () => { const API = (window.BANDS && window.BANDS.api) || ''; if (!API) return;
+  try { const p = await fetch(API + '/api/pricing').then(r => r.json()); const u = n => '$' + Number(n).toFixed(2);
+    [['wp-card','d-card']].flat().forEach(id => { const e = document.getElementById(id); if (e) e.textContent = u(p.card_issue_usd) + ' one time'; });
+    ['wp-load','d-load'].forEach(id => { const e = document.getElementById(id); if (e) e.textContent = 'Amount + ' + p.topup_fee_percent + '%'; });
+  } catch (e) {} })();
+</script>
+
+</body>
+</html>
